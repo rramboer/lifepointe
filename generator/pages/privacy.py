@@ -7,15 +7,20 @@ and which other sites it links to. Changing any of those means updating this pag
 LAST_UPDATED. The build stops if a page would load anything from another site or has a form
 (checks.offsite_loads).
 
+The "Text messages" section covers the office's texts, which ChiroTouch sends and receives.
+Phone carriers read it before approving the texting: it must say that no mobile information or
+text message opt-in is shared for marketing. The text message terms (terms.py) describe the same
+texts: keep the two in step, and update both LAST_UPDATED dates.
+
 The Notice of Privacy Practices is its own page (privacy_notice.py). The last section here says
 what it is and links to it.
 """
 from ..helpers import esc, page_href
 from ..layout import V, page, page_hero
-from . import privacy_notice
+from . import privacy_notice, terms
 
 FILENAME = 'privacy.html'
-LAST_UPDATED = 'October 2026'
+LAST_UPDATED = 'December 2026'
 
 # GitHub's own pages on what it collects. The GitHub Pages one says, under "Data collection",
 # that a visitor's IP address is logged and stored for security purposes.
@@ -36,6 +41,7 @@ def render(site):
     email = esc(p.email)
     email_link = esc('mailto:' + p.email)
     notice_link = esc(page_href(privacy_notice.FILENAME))
+    terms_link = esc(page_href(terms.FILENAME))
     # With a booking_url, the contact page links to an online booking service: another
     # company's site that collects what people type into it. Name it among the outside links.
     # The /card redirect (generator/redirects.py) goes there too.
@@ -51,7 +57,7 @@ def render(site):
 
     body = page_hero('Your privacy', 'Privacy policy',
                      'This website has no cookies, no analytics or tracking, and no forms. Here&rsquo;s what '
-                     'that means, and how we handle what you share with us by phone or email.',
+                     'that means, and how we handle what you share with us by phone, email, or text.',
                      f'Last updated {LAST_UPDATED}') + f'''
 <div class="rail-wrap">
 
@@ -61,7 +67,7 @@ def render(site):
     <span class="eyebrow">This website</span>
     <h2 id="website-h" class="display-2">How this website handles your information</h2>
     <div class="measure mt-15">
-      <p>This website belongs to {name} (legal name {esc(p.legal_name)}), called &ldquo;we&rdquo; or &ldquo;us&rdquo; here. This notice covers the website only. Your medical information is covered by our <a href="{notice_link}">Notice of Privacy Practices</a>.</p>
+      <p>This website belongs to {name} (legal name {esc(p.legal_name)}), called &ldquo;we&rdquo; or &ldquo;us&rdquo; here. This notice covers the website and our text messages. Your medical information is covered by our <a href="{notice_link}">Notice of Privacy Practices</a>.</p>
 
       <h3 class="display-3 mt-2">No cookies, analytics, or tracking</h3>
       <p>This website doesn&rsquo;t use cookies, analytics, advertising, or tracking tools of any kind, and we don&rsquo;t keep a record of who visits. Everything its pages load, including pictures, fonts, and scripts, comes from this website itself, so reading a page sends nothing to Google, Facebook, or any company other than our web host (below). The site&rsquo;s scripts only change how pages look and work in your browser, such as opening the menu on small screens or taking people who scan the QR code on our business card to {card_destination}. They send nothing anywhere.</p>
@@ -76,6 +82,11 @@ def render(site):
       <p>If you call or email us, we receive what you choose to tell us, such as your name, phone number, email address, and the days and times that suit you. We use it to answer you and to schedule your care.</p>
       <p>Regular email isn&rsquo;t a fully secure way to send health information. When you email us to book, please share only your name, phone number, and preferred days and times. If you&rsquo;d rather not email your completed new patient forms, print them and bring them to your first visit. Health information you give us as a patient is covered by our Notice of Privacy Practices.</p>
 
+      <h3 class="display-3 mt-2" id="text-messages">Text messages</h3>
+      <p>We text patients appointment reminders and confirmations, and we answer texts you send us. We don&rsquo;t send advertising or promotional texts. Our <a href="{terms_link}">text message terms</a> explain what to expect. To stop getting texts, reply STOP to any text from us.</p>
+      <p><strong>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</strong> We never sell, rent, or share your text message opt-in (your agreement to get texts from us) with anyone else. The only other companies that handle our texts are the ones that send and deliver them for us, such as ChiroTouch and the mobile carriers, and only to do that.</p>
+      <p>Like email, texts aren&rsquo;t a fully secure way to send health information, so please call us about your health. Texts about your care are also covered by our Notice of Privacy Practices.</p>
+
       <h3 class="display-3 mt-2">Links to other websites</h3>
       <p>Some links take you to other companies&rsquo; websites: our Facebook and Instagram pages{booking_link}, directions in Google Maps, our reviews on Google, and our recipe book in Google Drive. Once you follow one of those links, that company&rsquo;s own privacy policy applies. Facebook and Instagram are covered by the <a href="{esc(META_PRIVACY)}">Meta Privacy Policy</a>, and Google Maps, Google reviews, and Google Drive by the <a href="{esc(GOOGLE_PRIVACY)}">Google Privacy Policy</a>.</p>
 
@@ -83,7 +94,7 @@ def render(site):
       <p>This website doesn&rsquo;t collect personal information from anyone, children included. Information about a child&rsquo;s care that a parent or guardian gives us is covered by our Notice of Privacy Practices.</p>
 
       <h3 class="display-3 mt-2">Changes to this notice</h3>
-      <p>If we change how this website handles information, we&rsquo;ll update this page and the &ldquo;Last updated&rdquo; date at the top.</p>
+      <p>If we change how this website or our text messages handle information, we&rsquo;ll update this page and the &ldquo;Last updated&rdquo; date at the top.</p>
 
       <h3 class="display-3 mt-2">Questions</h3>
       <p>If you have a question about this notice or your privacy, please contact us:</p>

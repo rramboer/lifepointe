@@ -17,6 +17,7 @@ from .icons import svg
 V = '<span class="vertebra" aria-hidden="true"></span>'
 # The footer's legal links, as (page, link text). The build stops if a page here isn't one it makes.
 LEGAL_LINKS = (('privacy.html', 'Privacy policy'),
+               ('terms.html', 'Text message terms'),
                ('notice-of-privacy-practices.html', 'Notice of Privacy Practices'),
                ('accessibility.html', 'Accessibility statement'),
                ('nondiscrimination.html', 'Nondiscrimination notice'),
