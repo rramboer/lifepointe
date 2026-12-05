@@ -16,9 +16,9 @@ generator/         the generator itself
   data.py          loads data/*.json and stops the build on any problem
   layout.py        shared head, header, footer, page hero and closing CTA band
   pages/           one module per page; prose used on only one page lives here
-                   (not_found.py is the 404 page; privacy.py, privacy_notice.py,
-                   accessibility.py, nondiscrimination.py and good_faith_estimate.py
-                   are the footer's legal pages, see Legal pages)
+                   (not_found.py is the 404 page; privacy.py, terms.py,
+                   privacy_notice.py, accessibility.py, nondiscrimination.py and
+                   good_faith_estimate.py are the footer's legal pages, see Legal pages)
   seo.py           canonical URLs, link-preview tags, the home page's JSON-LD,
                    sitemap.xml and robots.txt (see Search engines and link previews)
   redirects.py     the /card and /review redirects behind printed QR codes (see below)
@@ -219,7 +219,7 @@ every field (in LibreOffice, each control's Help text), which is what screen rea
 
 ## Legal pages
 
-Every page's footer links to `privacy.html`, `notice-of-privacy-practices.html`,
+Every page's footer links to `privacy.html`, `terms.html`, `notice-of-privacy-practices.html`,
 `accessibility.html`, `nondiscrimination.html` and `good-faith-estimate.html`
 (`LEGAL_LINKS` in `generator/layout.py`). Their text is in
 `generator/pages/`; the phone, email and address come from `data/practice.json`.
@@ -263,6 +263,21 @@ Every page's footer links to `privacy.html`, `notice-of-privacy-practices.html`,
   to GitHub's documentation and privacy statement, the Meta and Google privacy policies and
   the W3C's WCAG 2.1, and the Good Faith Estimate page links to CMS; those are plain links and
   load nothing.
+- **The text message terms and the privacy policy's "Text messages" section are for the
+  office's texts.** ChiroTouch sends the office's appointment texts and answers patients who
+  text first. Phone carriers approve a business's texting only with public links to a privacy
+  policy and to terms, and their reviewers read both: the texting registration in ChiroTouch
+  gives `https://lifepointechiro.com/privacy` and `https://lifepointechiro.com/terms`. The
+  terms page (`generator/pages/terms.py`, footer link "Text message terms") names the program
+  (`PROGRAM`, "Lifepointe Patient Texts", the same name as the registration) and gives what
+  it sends, how often, "Message and data rates may apply", how to stop (STOP, in bold) and get
+  help (HELP), that carriers aren't liable for delayed or undelivered messages, and a link to
+  the privacy policy. The privacy policy's section says no mobile information is shared for
+  marketing and the text message opt-in is never shared. Today the texts are appointment
+  reminders and confirmations and answers to patients' texts, with no promotional texts;
+  sending anything else needs patients' separate agreement, new terms and a new
+  registration. Keep both pages in step with what the office sends, and update both
+  `LAST_UPDATED` dates.
 - **Keep the accessibility statement true.** It says the website meets WCAG 2.1 Level AA, so
   keep every page and the new-patient forms to that standard. Its "What the site does" list
   restates the accessibility floor in DESIGN.md. If the floor changes, update the statement and

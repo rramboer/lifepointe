@@ -203,8 +203,8 @@ of streets and a map pin in the inks; a product shows the Lifepointe heart mark,
 photo when its data field gets a path (README.md, Photos). Initials in a tile or circle mean
 only that: a photo is coming. Testimonials show just the patient's name, since there will
 never be patient photos.
-the legal pages (privacy, the Notice of Privacy Practices, accessibility, nondiscrimination,
-Good Faith Estimate) omit it too: they are reference text, not sales pages. Each is plain prose
+the legal pages (privacy, text message terms, the Notice of Privacy Practices, accessibility,
+nondiscrimination, Good Faith Estimate) omit it too: they are reference text, not sales pages. Each is plain prose
 in a `.measure` column (h2 per section, `.display-3` h3 per topic, `.display-4` h4 inside a
 topic, `.mt-2` between topics), with the "Last updated", "Last reviewed" or "Effective" date in
 the hero (`.page-hero__meta`).
