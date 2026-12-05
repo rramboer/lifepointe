@@ -122,7 +122,7 @@ email template's buttons use the same form.
 | File | What it holds |
 |---|---|
 | `data/practice.json` | Practice name and legal name (`legal_name`, used in the footer's copyright line and the privacy policy; the email template's copyright line repeats it), `opened` (the month the practice opened, `YYYY-MM`: the home page's photo chip counts the years from it, at build time and again in the browser, so "Serving Clarkston for 25 years" stays right), the doctor's name, credentials and headshot (`photo`, see Photos), phone (`display`, written `248-555-0123`, and the `tel` dialing number), fax (written `248-555-0123`), email, address (`street, city, ST 12345`), map link and the coordinates of its pin (`geo`), `review_url` (Google's page for leaving the practice a review: the success stories page's "Leave a review on Google" button, and where the `/review` QR code goes; see Review QR code), a photo of the front of the office (`building_photo`, see Photos), social links, recipe book link. `site_url` is the site's own address (`https://` and the domain only). `in_network` lists the insurance plans the practice is in-network with, in the order the pages show them: the "In-network with" row at the bottom of the home page's hero and the new patients page's Insurance card. `booking_url` is the online booking page: when it is set, the contact page's appointment section leads with a "Book online" button and the business-card QR code goes there (see below); `null` means the QR code goes to the contact page. `forms` holds the paths of the adult and child new-patient PDFs (see New-patient forms). |
-| `data/nav.json` | The site's pages, in menu order: the header menu and the footer's Explore list. `footer_label` changes an entry's text in the footer. `"header": false` keeps an entry out of the header menu (the recipe book), so the menu stays short; the footer lists every entry. |
+| `data/nav.json` | The site's pages, in menu order: the header menu and the footer's Explore list. `footer_label` changes an entry's text in the footer, which is in Title Case (the header menu is in sentence case). `"header": false` keeps an entry out of the header menu (the recipe book), so the menu stays short; the footer lists every entry. |
 | `data/hours.json` | Office hours, Monday through Sunday, in 24-hour `HH:MM`. `"hours": []` means closed. This one list feeds both hours tables (home and contact) and the footer summary. |
 | `data/services.json` | `services` (services page cards), each with an `id` (its anchor, as in `services#massage`), an `icon`, a `title` and a `summary`; `home_cards` (home page "What we do"), each linking to one service with `service` (that service's `id`); and `products`, each with a `name`, an optional `note` (what it is, shown under the name) and a `photo` (see Photos). |
 | `data/testimonials.json` | The success stories, by category, in page order. Each category has an `id` (its anchor, as in `success-stories#back-pain`), a `label` (its chip and heading) and its `testimonials`, each with a stable `id` (category id plus the patient's name), the `quote` and the `author`. |
@@ -228,7 +228,7 @@ Every page's footer links to `privacy.html`, `terms.html`, `notice-of-privacy-pr
   of the Affordable Care Act applies: a notice of nondiscrimination (45 CFR 92.10) and a
   notice of free language help and auxiliary aids in English and Michigan's 15 most common
   other languages (92.11) must be at a conspicuous place on the website: the page, linked from
-  every footer's legal row as "Nondiscrimination notice". The Notice of Privacy Practices
+  every page's footer as "Nondiscrimination". The Notice of Privacy Practices
   carries the language notice too. The
   translations in `data/language-help.json` are HHS's own: copy any change from HHS word for
   word, never machine-translate. The languages are HHS's list for Michigan (August 2016):
@@ -268,7 +268,7 @@ Every page's footer links to `privacy.html`, `terms.html`, `notice-of-privacy-pr
   text first. Phone carriers approve a business's texting only with public links to a privacy
   policy and to terms, and their reviewers read both: the texting registration in ChiroTouch
   gives `https://lifepointechiro.com/privacy` and `https://lifepointechiro.com/terms`. The
-  terms page (`generator/pages/terms.py`, footer link "Text message terms") names the program
+  terms page (`generator/pages/terms.py`, footer link "Text Message Terms") names the program
   (`PROGRAM`, "Lifepointe Patient Texts", the same name as the registration) and gives what
   it sends, how often, "Message and data rates may apply", how to stop (STOP, in bold) and get
   help (HELP), that carriers aren't liable for delayed or undelivered messages, and a link to
