@@ -889,12 +889,21 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .site-footer__logo img { width: 11.875rem; }
 .site-footer h2 { font: 700 .8rem/1.4 var(--font-body); letter-spacing: .15em; text-transform: uppercase; color: var(--navy-faint); margin-bottom: 1rem; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+/* The legal links and the copyright line, in small text. The links run in one row, wrapping
+   when they must. On phones they are a two-column list, and one column below 360px, where two
+   columns would break "Notice of Privacy Practices" across lines. */
 .site-footer__legal {
   border-top: 1px solid rgba(255, 255, 255, .14);
   padding-block: 1.4rem;
-  display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between;
+  display: flex; flex-wrap: wrap; gap: .75rem 2rem; justify-content: space-between; align-items: baseline;
   font-size: .85rem; color: var(--navy-faint);
 }
+.site-footer__legal ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.site-footer__legal p { margin: 0; }
+@media (max-width: 540px) {
+  .site-footer__legal ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: .6rem 1.25rem; }
+}
+@media (max-width: 359px) { .site-footer__legal ul { grid-template-columns: auto; } }
 /* Social logos: plain white glyphs, 29px (Instagram's minimum) or larger, no container shape.
    Each link is a 44px target, so neighbouring glyphs sit 15px apart: Instagram's clear space is
    half the glyph (14.5px). The row is pulled left so the first glyph lines up with the text

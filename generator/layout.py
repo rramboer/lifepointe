@@ -15,12 +15,14 @@ from .hours import hours_summary
 from .icons import svg
 
 V = '<span class="vertebra" aria-hidden="true"></span>'
-# The footer's legal links, as (page, link text). The build stops if a page here isn't one it makes.
-LEGAL_LINKS = (('privacy.html', 'Privacy policy'),
-               ('terms.html', 'Text message terms'),
+# The footer's legal links, as (page, link text), in reading order: two columns on phones, one
+# row on wider screens. Like everything in the footer, the link text is in Title Case. The build
+# stops if a page here isn't one it makes.
+LEGAL_LINKS = (('privacy.html', 'Privacy Policy'),
+               ('terms.html', 'Text Message Terms'),
                ('notice-of-privacy-practices.html', 'Notice of Privacy Practices'),
-               ('accessibility.html', 'Accessibility statement'),
-               ('nondiscrimination.html', 'Nondiscrimination notice'),
+               ('accessibility.html', 'Accessibility'),
+               ('nondiscrimination.html', 'Nondiscrimination'),
                ('good-faith-estimate.html', 'Good Faith Estimate'))
 
 
@@ -177,8 +179,8 @@ def footer(site, base=''):
     # "Clarkston, MI 48346" stays on one line (practice.json's format is "street, city, ST 12345")
     street, city, state_zip = p.address.rsplit(', ', 2)
     address = f'{esc(street)}, <span class="nowrap">{esc(city)}, {esc(state_zip)}</span>'
-    legal = ' &nbsp;&middot;&nbsp; '.join(
-        f'<a href="{esc(page_href(href, base))}">{esc(text)}</a>' for href, text in LEGAL_LINKS)
+    legal = '\n'.join(
+        f'          <li><a href="{esc(page_href(href, base))}">{esc(text)}</a></li>' for href, text in LEGAL_LINKS)
     return f'''
 <footer class="site-footer on-dark">
   <div class="wrap">
@@ -209,15 +211,19 @@ def footer(site, base=''):
         </ul>
       </div>
       <div>
-        <h2>Office hours</h2>
+        <h2>Office Hours</h2>
         <ul>
 {hours}
         </ul>
       </div>
     </div>
     <div class="site-footer__legal">
-      <span>&copy; <span data-year>2026</span> {esc(p.legal_name)}. All rights reserved.</span>
-      <span>{legal}</span>
+      <nav aria-label="Legal">
+        <ul>
+{legal}
+        </ul>
+      </nav>
+      <p>&copy; <span data-year>2026</span> {esc(p.legal_name)}. All rights reserved.</p>
     </div>
   </div>
 </footer>'''
